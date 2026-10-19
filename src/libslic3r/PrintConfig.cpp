@@ -1453,12 +1453,35 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionFloat(1));
 
+    def = this->add("flow_small_perimeters_outer", coFloat);
+    def->label = L("Small perimeters flow ratio: outer wall");
+    def->category = L("Advanced");
+    def->tooltip = L("Sets a dedicated flow ratio for the outer wall of perimeters having radius <= small_perimeter_threshold "
+                     "(usually holes). Set to zero to use the normal outer wall flow ratio for these perimeters too.");
+    def->min = 0;
+    def->max = 2;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloat(0));
+
+    def = this->add("flow_small_perimeters_inner", coFloat);
+    def->label = L("Small perimeters flow ratio: inner wall");
+    def->category = L("Advanced");
+    def->tooltip = L("Sets a dedicated flow ratio for the inner wall(s) of perimeters having radius <= small_perimeter_threshold "
+                     "(usually holes). Set to zero to use the normal inner wall flow ratio for these perimeters too. "
+                     "Ignored when \"Small perimeters: outer wall only\" below is enabled -- that option always wins "
+                     "for the inner wall, even if this is set.");
+    def->min = 0;
+    def->max = 2;
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionFloat(0));
+
     def = this->add("small_perimeters_flow_outer_wall_only", coBool);
     def->label = L("Small perimeters: outer wall only");
     def->category = L("Advanced");
-    def->tooltip = L("When enabled, the small perimeters speed and flow ratio overrides above only apply to the outer wall "
-                     "of small perimeters; the inner wall keeps the normal inner wall speed and flow ratio. "
-                     "When disabled, they apply to both the outer and inner wall.");
+    def->tooltip = L("When enabled, small perimeters (flow and speed, including the dedicated inner wall settings above) "
+                     "only apply to the outer wall; the inner wall always keeps its normal flow ratio and speed, "
+                     "overriding any dedicated inner wall value set above. "
+                     "When disabled, the dedicated outer/inner settings above apply normally to each wall.");
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionBool(false));
 
@@ -2201,6 +2224,34 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->nullable = true;
     def->set_default_value(new ConfigOptionFloatsOrPercentsNullable{FloatOrPercent(50, true)});
+
+    def = this->add("small_perimeter_speed_outer", coFloatsOrPercents);
+    def->label = L("Small perimeters: outer wall");
+    def->category = L("Speed");
+    def->tooltip = L("Sets a dedicated speed for the outer wall of perimeters having radius <= small_perimeter_threshold "
+                   "(usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer "
+                   "wall speed setting. Set to zero to use the normal outer wall speed for these perimeters too.");
+    def->sidetext = L("mm/s or %");
+    def->ratio_over = "outer_wall_speed";
+    def->min = 0;
+    def->mode = comAdvanced;
+    def->nullable = true;
+    def->set_default_value(new ConfigOptionFloatsOrPercentsNullable{FloatOrPercent(0, false)});
+
+    def = this->add("small_perimeter_speed_inner", coFloatsOrPercents);
+    def->label = L("Small perimeters: inner wall");
+    def->category = L("Speed");
+    def->tooltip = L("Sets a dedicated speed for the inner wall(s) of perimeters having radius <= small_perimeter_threshold "
+                   "(usually holes). If expressed as percentage (for example: 80%) it will be calculated on the inner "
+                   "wall speed setting. Set to zero to use the normal inner wall speed for these perimeters too. "
+                   "Ignored when \"Small perimeters: outer wall only\" (Quality) is enabled -- that option always "
+                   "wins for the inner wall, even if this is set.");
+    def->sidetext = L("mm/s or %");
+    def->ratio_over = "inner_wall_speed";
+    def->min = 0;
+    def->mode = comAdvanced;
+    def->nullable = true;
+    def->set_default_value(new ConfigOptionFloatsOrPercentsNullable{FloatOrPercent(0, false)});
 
     def = this->add("small_perimeter_threshold", coFloats);
     def->label = L("Small perimeters threshold");

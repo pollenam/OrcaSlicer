@@ -11656,11 +11656,23 @@ msgstr ""
 "\n"
 "Le débit réel des petits périmètres est calculé en multipliant cette valeur par le ratio de débit du filament, et si défini, le ratio de débit de l'objet."
 
+msgid "Small perimeters flow ratio: outer wall"
+msgstr "Ratio de débit des petits périmètres : mur extérieur"
+
+msgid "Sets a dedicated flow ratio for the outer wall of perimeters having radius <= small_perimeter_threshold (usually holes). Set to zero to use the normal outer wall flow ratio for these perimeters too."
+msgstr "Définit un ratio de débit dédié pour le mur extérieur des périmètres ayant un rayon <= seuil des petits périmètres (généralement des trous). Mettre à zéro pour utiliser le ratio de débit normal du mur extérieur pour ces périmètres aussi."
+
+msgid "Small perimeters flow ratio: inner wall"
+msgstr "Ratio de débit des petits périmètres : mur intérieur"
+
+msgid "Sets a dedicated flow ratio for the inner wall(s) of perimeters having radius <= small_perimeter_threshold (usually holes). Set to zero to use the normal inner wall flow ratio for these perimeters too. Ignored when \"Small perimeters: outer wall only\" below is enabled -- that option always wins for the inner wall, even if this is set."
+msgstr "Définit un ratio de débit dédié pour le(s) mur(s) intérieur(s) des périmètres ayant un rayon <= seuil des petits périmètres (généralement des trous). Mettre à zéro pour utiliser le ratio de débit normal du mur intérieur pour ces périmètres aussi. Ignoré lorsque « Petits périmètres : mur extérieur uniquement » ci-dessous est activé — cette option l'emporte toujours pour le mur intérieur, même si celui-ci est réglé."
+
 msgid "Small perimeters: outer wall only"
 msgstr "Petits périmètres : mur extérieur uniquement"
 
-msgid "When enabled, the small perimeters speed and flow ratio overrides above only apply to the outer wall of small perimeters; the inner wall keeps the normal inner wall speed and flow ratio. When disabled, they apply to both the outer and inner wall."
-msgstr "Lorsque cette option est activée, les ratios de vitesse et de débit des petits périmètres ci-dessus ne s'appliquent qu'au mur extérieur des petits périmètres ; le mur intérieur conserve la vitesse et le ratio de débit du mur intérieur normaux. Lorsqu'elle est désactivée, ils s'appliquent à la fois au mur extérieur et au mur intérieur."
+msgid "When enabled, small perimeters (flow and speed, including the dedicated inner wall settings above) only apply to the outer wall; the inner wall always keeps its normal flow ratio and speed, overriding any dedicated inner wall value set above. When disabled, the dedicated outer/inner settings above apply normally to each wall."
+msgstr "Lorsque cette option est activée, les petits périmètres (débit et vitesse, y compris les réglages dédiés au mur intérieur ci-dessus) ne s'appliquent qu'au mur extérieur ; le mur intérieur conserve toujours son ratio de débit et sa vitesse normaux, en remplaçant toute valeur dédiée au mur intérieur réglée ci-dessus. Lorsqu'elle est désactivée, les réglages dédiés extérieur/intérieur ci-dessus s'appliquent normalement à chaque mur."
 
 
 msgid "Support flow ratio"
@@ -12243,6 +12255,18 @@ msgstr "Petits périmètres"
 
 msgid "This separate setting will affect the speed of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting above. Set to zero for auto."
 msgstr "Ce paramètre séparé affectera la vitesse des périmètres ayant un rayon <= petite longueur de périmètre (généralement des trous). S’il est exprimé en pourcentage (par exemple : 80%), il sera calculé sur la vitesse de la paroi extérieure ci-dessus. Mettre à zéro pour automatique."
+
+msgid "Small perimeters: outer wall"
+msgstr "Petits périmètres : mur extérieur"
+
+msgid "Sets a dedicated speed for the outer wall of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the outer wall speed setting. Set to zero to use the normal outer wall speed for these perimeters too."
+msgstr "Définit une vitesse dédiée pour le mur extérieur des périmètres ayant un rayon <= seuil des petits périmètres (généralement des trous). Si exprimé en pourcentage (par exemple : 80%), il est calculé sur le réglage de vitesse du mur extérieur. Mettre à zéro pour utiliser la vitesse normale du mur extérieur pour ces périmètres aussi."
+
+msgid "Small perimeters: inner wall"
+msgstr "Petits périmètres : mur intérieur"
+
+msgid "Sets a dedicated speed for the inner wall(s) of perimeters having radius <= small_perimeter_threshold (usually holes). If expressed as percentage (for example: 80%) it will be calculated on the inner wall speed setting. Set to zero to use the normal inner wall speed for these perimeters too. Ignored when \"Small perimeters: outer wall only\" (Quality) is enabled -- that option always wins for the inner wall, even if this is set."
+msgstr "Définit une vitesse dédiée pour le(s) mur(s) intérieur(s) des périmètres ayant un rayon <= seuil des petits périmètres (généralement des trous). Si exprimé en pourcentage (par exemple : 80%), il est calculé sur le réglage de vitesse du mur intérieur. Mettre à zéro pour utiliser la vitesse normale du mur intérieur pour ces périmètres aussi. Ignoré lorsque « Petits périmètres : mur extérieur uniquement » (Qualité) est activé — cette option l'emporte toujours pour le mur intérieur, même si celui-ci est réglé."
 
 msgid "Small perimeters threshold"
 msgstr "Seuil des petits périmètres"

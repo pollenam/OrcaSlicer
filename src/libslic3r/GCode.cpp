@@ -5923,16 +5923,27 @@ std::string GCode::extrude_loop(const ExtrusionLoop&        loop_ref,
     }
 
 
-    // Orca: shared by speed (small_perimeter_speed) and flow (flow_small_perimeters) overrides -
+    // Orca: shared by the speed and flow small-perimeter overrides below -
     // both are gated on the same "is this loop a small perimeter" condition.
     const auto is_small_perimeter_path = [&small_peri_speed](const ExtrusionPath& path) {
         // don't apply small perimeter setting for overhangs/bridges/non-perimeters
         return small_peri_speed > 0 && !is_bridge(path.role()) && is_perimeter(path.role());
     };
-    const auto speed_for_path = [&speed, &small_peri_speed, &is_small_perimeter_path, this](const ExtrusionPath& path) {
-        const bool apply_small_perimeter_speed = is_small_perimeter_path(path) &&
-            (!m_config.small_perimeters_flow_outer_wall_only || path.role() == erExternalPerimeter);
-        return apply_small_perimeter_speed ? small_peri_speed : speed;
+    // Orca: small_perimeter_speed_outer/inner independently set a dedicated speed
+    // per wall side (0 = no override, use the wall's normal speed). When
+    // small_perimeters_flow_outer_wall_only is set, it always wins for the inner
+    // wall -- normal inner wall speed, even if small_perimeter_speed_inner is set.
+    const auto speed_for_path = [&speed, &is_small_perimeter_path, this](const ExtrusionPath& path) {
+        if (!is_small_perimeter_path(path))
+            return speed;
+        const bool is_outer = path.role() == erExternalPerimeter;
+        if (m_config.small_perimeters_flow_outer_wall_only && !is_outer)
+            return speed;
+        if (is_outer && NOZZLE_CONFIG(small_perimeter_speed_outer).value != 0)
+            return NOZZLE_CONFIG(small_perimeter_speed_outer).get_abs_value(NOZZLE_CONFIG(outer_wall_speed));
+        if (!is_outer && NOZZLE_CONFIG(small_perimeter_speed_inner).value != 0)
+            return NOZZLE_CONFIG(small_perimeter_speed_inner).get_abs_value(NOZZLE_CONFIG(inner_wall_speed));
+        return speed;
     };
 
 
@@ -6539,15 +6550,20 @@ std::string GCode::_extrude(const ExtrusionPath &path, std::string description, 
     }
 
     if (m_config.set_other_flow_ratios) {
-        // Orca: small perimeters (radius <= small_perimeter_threshold) use their own
-        // dedicated flow ratio instead of the outer/inner wall one, same precedence as
-        // small_perimeter_speed overriding outer_wall_speed for these loops. If
-        // small_perimeters_flow_outer_wall_only is set, only the outer wall of a small
-        // perimeter is affected; its inner wall falls through to the normal inner wall ratio.
-        const bool apply_small_perimeter_flow = is_small_perimeter &&
-            (!m_config.small_perimeters_flow_outer_wall_only || path.role() == erExternalPerimeter);
-        if (apply_small_perimeter_flow) {
-            _mm3_per_mm *= m_config.flow_small_perimeters;
+        // Orca: flow_small_perimeters_outer/inner independently set a dedicated flow
+        // ratio per wall side (0 = no override, use the wall's normal flow ratio).
+        // small_perimeters_flow_outer_wall_only, if set, always wins for the inner
+        // wall -- normal inner wall flow ratio, even if flow_small_perimeters_inner is set.
+        const bool is_outer_wall = path.role() == erExternalPerimeter;
+        const bool inner_wall_forced_normal = m_config.small_perimeters_flow_outer_wall_only && !is_outer_wall;
+        const bool apply_small_perimeter_flow_outer = is_small_perimeter && is_outer_wall &&
+            m_config.flow_small_perimeters_outer.value != 0;
+        const bool apply_small_perimeter_flow_inner = is_small_perimeter && path.role() == erPerimeter &&
+            !inner_wall_forced_normal && m_config.flow_small_perimeters_inner.value != 0;
+        if (apply_small_perimeter_flow_outer) {
+            _mm3_per_mm *= m_config.flow_small_perimeters_outer;
+        } else if (apply_small_perimeter_flow_inner) {
+            _mm3_per_mm *= m_config.flow_small_perimeters_inner;
         } else if (path.role() == erExternalPerimeter) {
             _mm3_per_mm *= m_config.outer_wall_flow_ratio;
         } else if (path.role() == erPerimeter) {
