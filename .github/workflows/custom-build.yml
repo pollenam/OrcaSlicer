@@ -44,7 +44,7 @@ jobs:
           - x86_64  # Mac Intel
     uses: ./.github/workflows/build_check_cache.yml
     with:
-      os: macos-14
+      os: macos-15
       arch: ${{ matrix.arch }}
       build-deps-only: ${{ inputs.build-deps-only || false }}
     secrets: inherit
@@ -55,7 +55,7 @@ jobs:
     if: ${{ !cancelled() && needs.build_macos_arch.result == 'success' && !inputs.build-deps-only && (inputs.target == 'all' || inputs.target == 'macos') }}
     uses: ./.github/workflows/build_orca.yml
     with:
-      os: macos-14
+      os: macos-15
       arch: universal
       macos-combine-only: true
     secrets: inherit
