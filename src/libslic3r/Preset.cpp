@@ -1103,6 +1103,7 @@ static std::vector<std::string> s_Preset_print_options{
     "thick_bridges",
     "thick_internal_bridges",
     "dont_filter_internal_bridges",
+    "enable_internal_bridges",
     "enable_extra_bridge_layer",
     "max_bridge_length",
     "print_sequence",

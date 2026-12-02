@@ -2070,6 +2070,16 @@ void PrintConfigDef::init_fff_params()
     def->mode = comAdvanced;
     def->set_default_value(new ConfigOptionEnum<InternalBridgeFilter>(ibfDisabled));
 
+    def = this->add("enable_internal_bridges", coBool);
+    def->label = L("Enable internal bridges");
+    def->category = L("Quality");
+    def->tooltip = L("If disabled, no internal bridges will be generated at all — internal solid "
+                     "infill will be printed directly over sparse infill everywhere, regardless of "
+                     "the filtering settings above. Disable this only if internal bridges cause "
+                     "issues on your specific model/printer.");
+    def->mode = comAdvanced;
+    def->set_default_value(new ConfigOptionBool(true));
+
 
     def = this->add("max_bridge_length", coFloat);
     def->label = L("Max bridge length");
